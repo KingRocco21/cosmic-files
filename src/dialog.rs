@@ -1169,6 +1169,8 @@ impl Application for App {
                             widget::text::body(fl!("folder-name")).into(),
                             widget::text_input("", name.as_str())
                                 .id(self.dialog_text_input.clone())
+                                .on_tab(Message::Escape)
+                                .on_unfocus(Message::Cancel)
                                 .on_input(move |name| {
                                     Message::DialogUpdate(DialogPage::NewFolder {
                                         parent: parent.clone(),
